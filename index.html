@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wastewater Treatment Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B2E45; --muted:#33566b; --bg:#FFFFFF; --wash:#EAF5F3; --line:#9CC3CF;
+  --deep:#0B3C5D; --blue:#1A6A9E; --green:#1F6F55; --on-deep:#FFFFFF; --focus:#B35C00;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#EAF5F3;--muted:#B9D3DC;--bg:#08202F;--wash:#0E2E40;--line:#2F6075;--deep:#04141F;--blue:#8CC8EE;--green:#7FD4B2;--focus:#FFC266}
+}
+:root[data-theme="dark"]{--ink:#EAF5F3;--muted:#B9D3DC;--bg:#08202F;--wash:#0E2E40;--line:#2F6075;--deep:#04141F;--blue:#8CC8EE;--green:#7FD4B2;--focus:#FFC266}
+:root[data-contrast="high"]{--ink:#000;--muted:#000;--bg:#fff;--wash:#fff;--line:#000;--deep:#000;--blue:#004A87;--green:#005A32}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:112.5%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Futura,"Futura PT",Jost,"Century Gothic",Arial,sans-serif;line-height:1.65}
+code{font-family:inherit}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--focus);color:#000;padding:.7rem 1rem;z-index:20;font-weight:700}
+.skip:focus{left:8px;top:8px}
+header.site{background:var(--deep);color:var(--on-deep);border-bottom:6px solid var(--green)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand svg{flex:none}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.tools button{font:inherit;font-size:.9rem;background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:.35rem .7rem;cursor:pointer;min-height:44px}
+.tools button:hover{background:#fff;color:var(--deep)}
+.tools button[aria-pressed="true"]{background:#fff;color:#0B3C5D}
+nav ul{list-style:none;margin:0;padding:0 0 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{display:block;min-height:44px;padding:.55rem 1.1rem;border-radius:6px;color:#fff;text-decoration:none;font-weight:700;border:2px solid transparent}
+nav a:hover{border-color:#fff}
+nav a[aria-current="page"]{background:#fff;color:#0B3C5D}
+main{padding:2.5rem 0 3rem;min-height:60vh}
+h1{font-size:2.3rem;line-height:1.15;margin:0 0 1rem;color:var(--deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2{color:#EAF5F3}}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:#EAF5F3}
+h2{font-size:1.5rem;margin:2.2rem 0 .6rem;color:var(--deep)}
+h3{font-size:1.15rem;margin:0 0 .3rem}
+p,li{max-width:46rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:42rem}
+.view[hidden]{display:none}
+.hero{background:var(--wash);border-left:8px solid var(--blue);padding:1.75rem;border-radius:0 10px 10px 0;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:6px;min-height:44px;border:2px solid var(--deep);margin:.3rem .5rem .3rem 0}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn.alt{background:transparent;color:var(--deep);border-color:var(--deep)}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .btn.alt{color:#EAF5F3;border-color:#8CC8EE}
+.btn.alt:hover{background:var(--deep);color:#fff}
+.flow{list-style:none;margin:1.2rem 0;padding:0;max-width:46rem}
+.flow li{position:relative;padding:0 0 1.5rem 3.4rem}
+.flow li::before{content:"";position:absolute;left:0;top:.05rem;width:2.1rem;height:2.1rem;background:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3C12 12 7 17 7 23a11 11 0 0 0 22 0c0-6-5-11-11-20z'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3C12 12 7 17 7 23a11 11 0 0 0 22 0c0-6-5-11-11-20z'/%3E%3C/svg%3E") no-repeat center/contain}
+.flow li:nth-child(even)::before{background:var(--green)}
+.flow li::after{content:"";position:absolute;left:1.02rem;top:2.4rem;bottom:.3rem;width:3px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow .cite{display:block;color:var(--muted);font-size:.95rem;margin-top:.3rem}
+#view-guide{border-top:4px solid var(--line);margin-top:2.5rem;padding-top:.5rem}
+#view-guide h3{font-size:1.3rem;margin:1.8rem 0 .5rem}
+.frame{border:3px solid var(--deep);border-radius:10px;overflow:hidden;background:var(--wash)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0}
+.placeholder{padding:2.5rem 1.5rem;text-align:center}
+.note{background:var(--wash);border-left:6px solid var(--green);padding:.9rem 1.1rem;border-radius:0 8px 8px 0;max-width:46rem}
+details{border:2px solid var(--line);border-radius:8px;margin:.8rem 0;max-width:46rem}
+summary{cursor:pointer;font-weight:700;padding:.9rem 1.1rem;min-height:44px}
+details>div{padding:0 1.1rem 1rem}
+.sources li{margin:0 0 1rem;padding-left:.3rem}
+dl{max-width:46rem}dt{font-weight:700;margin-top:.8rem}dd{margin:0}
+footer{background:var(--wash);border-top:4px solid var(--blue);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+@media (max-width:600px){h1{font-size:1.8rem}.hero{padding:1.2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#home">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M18 3C12 12 7 17 7 23a11 11 0 0 0 22 0c0-6-5-11-11-20z" fill="#fff"/><path d="M11 24c3-3 6 3 9 0s4 0 5-1" stroke="#1F6F55" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        Wastewater Treatment Journey
+      </a>
+      <div class="tools" role="group" aria-label="Display options">
+        <button type="button" id="smaller" aria-label="Decrease text size">A−</button>
+        <button type="button" id="larger" aria-label="Increase text size">A+</button>
+        <button type="button" id="contrast" aria-pressed="false">High contrast</button>
+      </div>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#exhibit">Exhibit</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+
+    <section class="view" id="view-home" aria-labelledby="h-home">
+      <div class="hero">
+        <h1 id="h-home" tabindex="-1">Have you ever wondered how society’s wastewater is recycled and reused?</h1>
+        <p class="lead">Explore an interactive exhibit on wastewater treatment that demonstrates the flow of wastewater and compares modern treatment methods.</p>
+        <a class="btn" href="#exhibit">Open the exhibit</a>
+      </div>
+      <h2>The treatment process at a glance:</h2>
+      <p>Treatment plants use physical, biological, and chemical methods to sanitize and recycle wastewater.</p>
+      <ol class="flow">
+        <li><h3>Preliminary treatment</h3>Screens and grit chambers remove trash, rags, sand, and gravel.</li>
+        <li><h3>Primary treatment</h3>Water rests in settling tanks so solids sink and grease floats to be skimmed.</li>
+        <li><h3>Secondary</h3>The use of microorganisms in activated sludge to treat wastewater is a keystone of water treatment. Activated sludge is an excess microbial biomass from the secondary breakdown of organic pollutants.<span class="cite">(Biswas, K. Ravikrishnan, S. et al, 2026)</span></li>
+        <li><h3>Tertiary/Disinfection</h3>The final touches of the process, and can consist of oxidation, membrane separation, and adsorption.<span class="cite">(Thorat, B. N., Sonwani, R. K., 2022)</span></li>
+        <li><h3>Discharge/Reuse</h3>A fraction of the activated sludge, called surplus sludge, is collected to be reused in another process. Wastewater is a sustainable source of recycled nutrients from the broken-down organic compounds, and this nutrient-dense product can be reused for fertilization and irrigation.<span class="cite">(Biswas, K. Ravikrishnan, S. et al, 2026; Semaha, P., Lei, Z., et al, 2023)</span></li>
+      </ol>
+    </section>
+
+    <section class="view" id="view-exhibit" aria-labelledby="h-exhibit" hidden>
+      <h1 id="h-exhibit" tabindex="-1">Exhibit</h1>
+      <p class="lead">Use the exhibit below. If it does not display well on your device, open it in its own tab.</p>
+      <div class="frame" id="frame">
+        <div class="placeholder" id="placeholder">
+          <h2 style="margin-top:0">Your exhibit goes here</h2>
+          <p style="margin-inline:auto">Add your exhibit's web address to the <code>EXHIBIT_URL</code> setting at the top of this page's script, and it will appear in this space.</p>
+        </div>
+      </div>
+      <p><a class="btn alt" id="newtab" href="#exhibit" target="_blank" rel="noopener" hidden>Open exhibit in a new tab<span class="sr"> (opens in a new tab)</span></a></p>
+      <p class="note"><strong>Keyboard tip:</strong> Press Tab to move through the exhibit. If you get stuck inside it, press Tab repeatedly or use the “Skip to main content” link at the top of the page.</p>
+    </section>
+
+    <section class="view" id="view-guide" aria-labelledby="h-guide" hidden>
+      <h2 id="h-guide">User guide</h2>
+      <h3>Purpose</h3>
+      <p>This experience was created to educate curious minds on the wastewater treatment process. Water treatment affects everyone, but the workings of treatment are not common knowledge. It is important that the public understand where the water in their homes, restaurants, schools, and farms comes from.</p>
+
+      <h3>Who can go on the wastewater treatment journey?</h3>
+      <p>This exhibit is for everyone! From ancient irrigation techniques and aqueducts in the 9th century BC, to modern plant treatment, society has always progressed towards clean water. (Guven, H., Ersahin, M. E., et al, 2023). The intention of this experience is to provide essential information in a fun and digestible way.</p>
+      <p>In the US, the first biological WWTP was the Jones Island Sewage Treatment Plant, built in Milwaukee in 1926. This facility converted its activated sludge into fertilizer and sold it for its phosphorus and organic material (Angelakis, A. N., Capodaglio, A. G., et al, 2023).</p>
+
+      <h3>Instructions</h3>
+      <p>This website is the host for the user guide, overview, source list, and interactive exhibit. To access the exhibit, click the ‘open the exhibit’ button on the home page or access the exhibit tab at the top of the page. To view the accessibility features, check under the user guide and explore the expandable widgets. There is also a key terms list, which may be helpful to glance at before exploring the exhibit for some background knowledge!</p>
+
+      <h3>Accessibility features</h3>
+      <details open><summary>Text size</summary><div>Use <strong>A+</strong> and <strong>A−</strong> at the top of every page. You can also zoom your browser up to 200% without losing content.</div></details>
+      <details><summary>High contrast</summary><div>Select <strong>High contrast</strong> for black text on white and stronger borders. Select it again to switch back.</div></details>
+      <details><summary>Keyboard and screen reader use</summary><div>Every control works with the keyboard. Use Tab and Shift+Tab to move, and Enter or Space to select. A visible orange outline shows where you are. Pages use headings and landmarks so screen readers can jump between sections.</div></details>
+      <details><summary>Light and dark display</summary><div>The site follows your device’s light or dark setting automatically.</div></details>
+
+      <h3>Key Terms</h3>
+      <dl>
+        <dt>Wastewater</dt><dd>Used water from manufacturing, food processing, chemical manufacturing, agriculture and domestic tasks. (Biswas, K. Ravikrishnan, S. et al, 2026)</dd>
+        <dt>Effluent</dt><dd>Treated water leaving a plant.</dd>
+        <dt>Sludge/Activated Sludge</dt><dd>Activated sludge is a solid composed of microbial flocs that is a waste product of the aeration of sewage water tanks.</dd>
+      </dl>
+    </section>
+
+    <section class="view" id="view-sources" aria-labelledby="h-sources" hidden>
+      <h1 id="h-sources" tabindex="-1">Sources</h1>
+      <p class="lead">The facts in this exhibit come from the references below.</p>
+      <p class="note">Replace the examples with your own citations. Add a working link to each source where one exists, and use link text that names the source.</p>
+      <h2>References</h2>
+      <ol class="sources">
+        <li>Author or Organization. (Year). <em>Title of report or article.</em> Publisher. <a href="https://example.com">Link to source</a></li>
+        <li>Author or Organization. (Year). <em>Title of report or article.</em> Publisher. <a href="https://example.com">Link to source</a></li>
+        <li>Author or Organization. (Year). <em>Title of report or article.</em> Publisher. <a href="https://example.com">Link to source</a></li>
+      </ol>
+      <h2>Images and media credits</h2>
+      <ul>
+        <li>Image title, creator, license, and link.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Wastewater Treatment Journey. Built to meet WCAG 2.1 AA design practices. Please report any barrier you find.</p>
+  </div>
+</footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+/* ===== SETTINGS: paste your exhibit's web address between the quotes ===== */
+var EXHIBIT_URL = "";
+/* ======================================================================== */
+
+var VIEWS = ["home","exhibit","sources"];
+var root = document.documentElement;
+var size = 112.5, loaded = false;
+
+function show(){
+  var name = (location.hash || "#home").slice(1);
+  if (VIEWS.indexOf(name) < 0) name = "home";
+  VIEWS.forEach(function(v){
+    document.getElementById("view-"+v).hidden = (v !== name);
+  });
+  document.getElementById("view-guide").hidden = (name !== "home");
+  document.querySelectorAll("nav a").forEach(function(a){
+    if (a.getAttribute("href") === "#"+name) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  var titles = {home:"Home",exhibit:"Exhibit",sources:"Sources"};
+  document.title = titles[name] + " | Wastewater Treatment Journey";
+  if (name === "exhibit") loadExhibit();
+  if (loaded) { var h = document.querySelector("#view-"+name+" h1"); if (h) h.focus(); window.scrollTo(0,0); }
+  loaded = true;
+}
+
+function loadExhibit(){
+  if (!EXHIBIT_URL) return;
+  var frame = document.getElementById("frame");
+  if (!frame.querySelector("iframe")) {
+    var f = document.createElement("iframe");
+    f.src = EXHIBIT_URL;
+    f.title = "Wastewater treatment exhibit";
+    f.setAttribute("allowfullscreen","");
+    frame.innerHTML = "";
+    frame.appendChild(f);
+  }
+  var link = document.getElementById("newtab");
+  link.href = EXHIBIT_URL; link.hidden = false;
+}
+
+function setSize(n){
+  size = Math.max(100, Math.min(150, n));
+  root.style.fontSize = size + "%";
+  try { localStorage.setItem("cwj-size", size); } catch(e){}
+}
+document.getElementById("larger").onclick = function(){ setSize(size + 12.5); };
+document.getElementById("smaller").onclick = function(){ setSize(size - 12.5); };
+
+var cBtn = document.getElementById("contrast");
+function setContrast(on){
+  if (on) root.setAttribute("data-contrast","high"); else root.removeAttribute("data-contrast");
+  cBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  try { localStorage.setItem("cwj-contrast", on ? "1" : "0"); } catch(e){}
+}
+cBtn.onclick = function(){ setContrast(cBtn.getAttribute("aria-pressed") !== "true"); };
+
+try {
+  var s = parseFloat(localStorage.getItem("cwj-size")); if (s) setSize(s);
+  if (localStorage.getItem("cwj-contrast") === "1") setContrast(true);
+} catch(e){}
+
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
